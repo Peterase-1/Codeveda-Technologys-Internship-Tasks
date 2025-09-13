@@ -50,95 +50,94 @@ function Home() {
             <div className="relative">
               <div className="w-full h-96 flex items-center justify-center">
                 <svg className="w-96 h-96" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  {/* Base platform */}
-                  <path
-                    d="M200 320L120 280L120 240L200 200L280 240L280 280L200 320Z"
-                    fill="hsl(var(--primary))"
-                    fillOpacity="0.8"
-                  />
-                  <path
-                    d="M200 200L280 240L280 200L200 160L120 200L120 240L200 200Z"
-                    fill="hsl(var(--primary))"
-                    fillOpacity="0.6"
-                  />
-
-                  {/* Second platform */}
-                  <path
-                    d="M200 260L140 230L140 200L200 170L260 200L260 230L200 260Z"
-                    fill="hsl(var(--secondary))"
-                    fillOpacity="0.8"
-                  />
-                  <path
-                    d="M200 170L260 200L260 170L200 140L140 170L140 200L200 170Z"
-                    fill="hsl(var(--secondary))"
-                    fillOpacity="0.6"
-                  />
-
-                  {/* Top platform */}
-                  <path
-                    d="M200 200L160 180L160 160L200 140L240 160L240 180L200 200Z"
-                    fill="hsl(var(--accent))"
-                    fillOpacity="0.8"
-                  />
-                  <path
-                    d="M200 140L240 160L240 140L200 120L160 140L160 160L200 140Z"
-                    fill="hsl(var(--accent))"
-                    fillOpacity="0.6"
-                  />
-
-                  {/* Laptop on base platform */}
-                  <rect x="170" y="250" width="60" height="40" rx="4" fill="hsl(var(--foreground))" fillOpacity="0.8" />
-                  <rect x="175" y="255" width="50" height="30" rx="2" fill="hsl(var(--primary))" fillOpacity="0.3" />
-
-                  {/* Code blocks on laptop screen */}
-                  <rect x="180" y="260" width="15" height="3" fill="hsl(var(--primary))" />
-                  <rect x="180" y="265" width="25" height="3" fill="hsl(var(--secondary))" />
-                  <rect x="180" y="270" width="20" height="3" fill="hsl(var(--accent))" />
-
-                  {/* Gaming controller */}
-                  <ellipse cx="250" cy="270" rx="20" ry="12" fill="hsl(var(--foreground))" fillOpacity="0.7" />
-                  <circle cx="245" cy="268" r="3" fill="hsl(var(--primary))" />
-                  <circle cx="255" cy="268" r="3" fill="hsl(var(--secondary))" />
-
-                  {/* Mobile device on second platform */}
-                  <rect x="185" y="190" width="30" height="50" rx="6" fill="hsl(var(--foreground))" fillOpacity="0.8" />
-                  <rect x="190" y="195" width="20" height="35" rx="2" fill="hsl(var(--primary))" fillOpacity="0.4" />
-
-                  {/* Cloud icons floating */}
-                  <path
-                    d="M120 120C120 115 124 111 129 111C131 108 135 106 139 106C144 106 148 109 150 113C153 113 156 116 156 120C156 124 153 127 150 127H129C124 127 120 124 120 120Z"
-                    fill="hsl(var(--primary))"
-                    fillOpacity="0.6"
-                    className="animate-pulse"
-                  />
-
-                  <path
-                    d="M280 100C280 96 283 93 287 93C289 91 292 90 295 90C299 90 302 92 304 95C306 95 308 97 308 100C308 103 306 105 304 105H287C283 105 280 103 280 100Z"
-                    fill="hsl(var(--secondary))"
-                    fillOpacity="0.6"
-                    className="animate-pulse"
-                    style={{ animationDelay: "1s" }}
-                  />
-
-                  {/* Data visualization elements */}
-                  <circle cx="320" cy="180" r="8" fill="hsl(var(--primary))" fillOpacity="0.7" />
-                  <circle cx="330" cy="170" r="6" fill="hsl(var(--secondary))" fillOpacity="0.7" />
-                  <circle cx="340" cy="185" r="4" fill="hsl(var(--accent))" fillOpacity="0.7" />
-                  <path d="M320 180L330 170L340 185" stroke="hsl(var(--primary))" strokeWidth="2" strokeOpacity="0.5" />
-
-                  {/* Floating tech icons */}
-                  <g className="animate-bounce" style={{ animationDuration: "3s", animationDelay: "0.5s" }}>
-                    <rect x="80" y="200" width="16" height="16" rx="2" fill="hsl(var(--primary))" fillOpacity="0.6" />
-                    <path d="M84 204L92 208L88 212L84 208V204Z" fill="hsl(var(--background))" />
+                  {/* Background gradient circles */}
+                  <defs>
+                    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
+                      <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.6" />
+                    </linearGradient>
+                    <linearGradient id="secondaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="hsl(var(--secondary))" stopOpacity="0.7" />
+                      <stop offset="100%" stopColor="hsl(var(--accent))" stopOpacity="0.5" />
+                    </linearGradient>
+                  </defs>
+                  
+                  {/* Background orbs */}
+                  <circle cx="150" cy="150" r="80" fill="url(#primaryGrad)" className="animate-pulse" />
+                  <circle cx="280" cy="200" r="60" fill="url(#secondaryGrad)" className="animate-pulse" style={{animationDelay: '1s'}} />
+                  <circle cx="200" cy="300" r="40" fill="hsl(var(--accent))" fillOpacity="0.4" className="animate-pulse" style={{animationDelay: '2s'}} />
+                  
+                  {/* Central device - Modern laptop */}
+                  <g className="animate-bounce" style={{ animationDuration: "6s" }}>
+                    <rect x="160" y="180" width="80" height="50" rx="4" fill="hsl(var(--foreground))" fillOpacity="0.9" />
+                    <rect x="165" y="185" width="70" height="40" rx="2" fill="hsl(var(--background))" />
+                    
+                    {/* Screen content - Code editor */}
+                    <rect x="170" y="190" width="60" height="2" fill="hsl(var(--primary))" fillOpacity="0.8" />
+                    <rect x="170" y="195" width="45" height="2" fill="hsl(var(--secondary))" fillOpacity="0.8" />
+                    <rect x="170" y="200" width="55" height="2" fill="hsl(var(--accent))" fillOpacity="0.8" />
+                    <rect x="170" y="205" width="35" height="2" fill="hsl(var(--primary))" fillOpacity="0.6" />
+                    <rect x="170" y="210" width="50" height="2" fill="hsl(var(--secondary))" fillOpacity="0.6" />
+                    <rect x="170" y="215" width="40" height="2" fill="hsl(var(--accent))" fillOpacity="0.6" />
+                    
+                    {/* Laptop base */}
+                    <rect x="155" y="230" width="90" height="8" rx="4" fill="hsl(var(--foreground))" fillOpacity="0.8" />
                   </g>
-
-                  <g className="animate-bounce" style={{ animationDuration: "3s", animationDelay: "1.5s" }}>
-                    <circle cx="350" cy="250" r="12" fill="hsl(var(--secondary))" fillOpacity="0.6" />
+                  
+                  {/* Floating mobile device */}
+                  <g className="animate-bounce" style={{ animationDuration: "4s", animationDelay: "0.5s" }}>
+                    <rect x="300" y="120" width="35" height="60" rx="8" fill="hsl(var(--foreground))" fillOpacity="0.9" />
+                    <rect x="305" y="130" width="25" height="40" rx="2" fill="hsl(var(--background))" />
+                    <circle cx="317" cy="175" r="3" fill="hsl(var(--foreground))" fillOpacity="0.6" />
+                    
+                    {/* App icons on mobile */}
+                    <rect x="310" y="135" width="6" height="6" rx="1" fill="hsl(var(--primary))" fillOpacity="0.8" />
+                    <rect x="319" y="135" width="6" height="6" rx="1" fill="hsl(var(--secondary))" fillOpacity="0.8" />
+                    <rect x="310" y="144" width="6" height="6" rx="1" fill="hsl(var(--accent))" fillOpacity="0.8" />
+                    <rect x="319" y="144" width="6" height="6" rx="1" fill="hsl(var(--primary))" fillOpacity="0.6" />
+                  </g>
+                  
+                  {/* Floating cloud/server icons */}
+                  <g className="animate-bounce" style={{ animationDuration: "5s", animationDelay: "1s" }}>
                     <path
-                      d="M346 246L354 246M350 242L350 250M347 247L353 253M353 247L347 253"
-                      stroke="hsl(var(--background))"
-                      strokeWidth="1.5"
+                      d="M80 160C80 155 84 151 89 151C91 148 95 146 99 146C104 146 108 149 110 153C113 153 116 156 116 160C116 164 113 167 110 167H89C84 167 80 164 80 160Z"
+                      fill="hsl(var(--primary))"
+                      fillOpacity="0.7"
                     />
+                  </g>
+                  
+                  <g className="animate-bounce" style={{ animationDuration: "5s", animationDelay: "2s" }}>
+                    <path
+                      d="M330 280C330 276 333 273 337 273C339 271 342 270 345 270C349 270 352 272 354 275C356 275 358 277 358 280C358 283 356 285 354 285H337C333 285 330 283 330 280Z"
+                      fill="hsl(var(--secondary))"
+                      fillOpacity="0.7"
+                    />
+                  </g>
+                  
+                  {/* Connection lines/network */}
+                  <g stroke="hsl(var(--primary))" strokeOpacity="0.3" strokeWidth="2" className="animate-pulse">
+                    <path d="M200 200L300 140" strokeDasharray="5,5" />
+                    <path d="M200 200L100 160" strokeDasharray="5,5" />
+                    <path d="M200 200L340 280" strokeDasharray="5,5" />
+                  </g>
+                  
+                  {/* Floating tech symbols */}
+                  <g className="animate-spin" style={{ animationDuration: "20s" }}>
+                    <circle cx="120" cy="100" r="12" fill="hsl(var(--secondary))" fillOpacity="0.6" />
+                    <path d="M116 96L124 96M120 92L120 100M117 97L123 103M123 97L117 103" stroke="hsl(var(--background))" strokeWidth="1.5" />
+                  </g>
+                  
+                  <g className="animate-spin" style={{ animationDuration: "15s", animationDirection: "reverse" }}>
+                    <circle cx="350" cy="80" r="10" fill="hsl(var(--accent))" fillOpacity="0.6" />
+                    <rect x="347" y="77" width="6" height="6" fill="hsl(var(--background))" />
+                  </g>
+                  
+                  {/* Data/AI visualization elements */}
+                  <g className="animate-pulse" style={{ animationDelay: "0.5s" }}>
+                    <circle cx="70" cy="280" r="6" fill="hsl(var(--primary))" fillOpacity="0.8" />
+                    <circle cx="85" cy="270" r="4" fill="hsl(var(--secondary))" fillOpacity="0.8" />
+                    <circle cx="90" cy="290" r="3" fill="hsl(var(--accent))" fillOpacity="0.8" />
+                    <path d="M70 280L85 270L90 290" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.6" fill="none" />
                   </g>
                 </svg>
               </div>

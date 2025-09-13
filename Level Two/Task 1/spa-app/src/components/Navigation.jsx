@@ -111,10 +111,10 @@ function Navigation() {
                 <Link
                   key={key}
                   to={path}
-                  className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 group ${
+                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-200 group ${
                     location.pathname === path
-                      ? "text-primary bg-primary/10"
-                      : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {location.pathname === path && (
@@ -135,13 +135,16 @@ function Navigation() {
                   key={key}
                   to={path}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 ${
+                  className={`relative block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 ${
                     location.pathname === path
-                      ? "text-primary bg-primary/10"
-                      : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {label}
+                  {location.pathname === path && (
+                    <div className="absolute left-3 right-3 bottom-1 h-0.5 bg-primary rounded-full" />
+                  )}
+                  <span className="relative z-10">{label}</span>
                 </Link>
               ))}
             </div>
