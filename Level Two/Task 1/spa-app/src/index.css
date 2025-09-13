@@ -1,0 +1,96 @@
+/* Using @tailwind directives instead of @import for better Vite compatibility */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Adding proper CSS custom properties for Tailwind */
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* Pure white */
+    --foreground: 0 0% 0%; /* Pure black */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 220 100% 20%; /* Deep blue-black */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 50% 10%; /* Darker blue-black */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 220 100% 15%; /* Blue-black accent */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 220 100% 20%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 3%; /* Near black */
+    --foreground: 0 0% 98%; /* Near white */
+    --card: 220 50% 5%; /* Very dark blue-black */
+    --card-foreground: 0 0% 98%;
+    --popover: 220 50% 5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 220 100% 60%; /* Brighter blue for dark mode */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 220 50% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 220 50% 10%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 220 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 50% 15%;
+    --input: 220 50% 15%;
+    --ring: 220 100% 60%;
+  }
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Page transition */
+.page-transition {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
