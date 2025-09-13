@@ -1,0 +1,567 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #fefefe;
+  color: #333;
+  line-height: 1.6;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Left Side - Character */
+.left-side {
+  flex: 1;
+  background-color: #f5f5f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.character-container {
+  text-align: center;
+  max-width: 400px;
+}
+
+.character {
+  width: 300px;
+  height: 300px;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 10px 20px rgba(139, 69, 19, 0.1));
+}
+
+.character:hover {
+  transform: scale(1.02);
+}
+
+.eyes {
+  transition: opacity 0.3s ease;
+}
+
+.eyes-closed {
+  transition: opacity 0.3s ease;
+}
+
+.character.password-focus .eyes {
+  opacity: 0;
+}
+
+.character.password-focus .eyes-closed {
+  opacity: 1;
+}
+
+.welcome-message {
+  text-align: center;
+}
+
+.welcome-message h1 {
+  color: #8b4513;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(139, 69, 19, 0.1);
+}
+
+.welcome-message p {
+  color: #666;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* Right Side - Form */
+.right-side {
+  flex: 1;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.form-header h1 {
+  color: #8b4513;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.form-header p {
+  color: #666;
+  font-size: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  color: #8b4513;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #8b4513;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+}
+
+.form-input.valid {
+  border-color: #8b4513;
+  background: #f8fff8;
+}
+
+.form-input.invalid {
+  border-color: #dc3545;
+  background: #fff8f8;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+.error-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.password-strength {
+  margin-top: 0.5rem;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.password-strength.show {
+  opacity: 1;
+}
+
+.strength-bar {
+  height: 4px;
+  background: #e5e5e5;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.strength-fill {
+  height: 100%;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.strength-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: #8b4513;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.submit-btn:hover {
+  background: #a0522d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loading {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+  border: 3px solid #8b4513;
+}
+
+.modal-overlay.show .modal {
+  transform: scale(1);
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  background: #f5f5f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.modal h2 {
+  color: #8b4513;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.modal p {
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.modal-btn {
+  background: #8b4513;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-btn:hover {
+  background: #a0522d;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .character {
+    width: 250px;
+    height: 250px;
+  }
+
+  .welcome-message h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .left-side {
+    flex: none;
+    height: auto;
+    min-height: 40vh;
+    padding: 2rem 1rem;
+  }
+
+  .character {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 1.5rem;
+  }
+
+  .welcome-message h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .welcome-message p {
+    font-size: 1rem;
+  }
+
+  .right-side {
+    flex: none;
+    min-height: 60vh;
+    padding: 2rem 1rem;
+  }
+
+  .form-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .form-input {
+    padding: 0.875rem;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+@media (max-width: 640px) {
+  .left-side {
+    padding: 1.5rem 1rem;
+    min-height: 35vh;
+  }
+
+  .character {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 1rem;
+  }
+
+  .welcome-message h1 {
+    font-size: 1.75rem;
+  }
+
+  .welcome-message p {
+    font-size: 0.95rem;
+  }
+
+  .right-side {
+    padding: 1.5rem 1rem;
+  }
+
+  .form-container {
+    max-width: 100%;
+  }
+
+  .form-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-input {
+    padding: 0.75rem;
+  }
+
+  .submit-btn {
+    padding: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .left-side {
+    padding: 1rem;
+    min-height: 30vh;
+  }
+
+  .character {
+    width: 160px;
+    height: 160px;
+  }
+
+  .welcome-message h1 {
+    font-size: 1.5rem;
+  }
+
+  .welcome-message p {
+    font-size: 0.9rem;
+  }
+
+  .right-side {
+    padding: 1rem;
+  }
+
+  .form-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .form-header p {
+    font-size: 0.9rem;
+  }
+
+  .modal {
+    margin: 0.5rem;
+    padding: 1.25rem;
+    width: calc(100% - 1rem);
+  }
+
+  .modal h2 {
+    font-size: 1.25rem;
+  }
+
+  .modal p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .character {
+    width: 140px;
+    height: 140px;
+  }
+
+  .welcome-message h1 {
+    font-size: 1.25rem;
+  }
+
+  .form-header h1 {
+    font-size: 1.125rem;
+  }
+
+  .form-input {
+    padding: 0.625rem;
+    font-size: 16px;
+  }
+
+  .submit-btn {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Landscape orientation support for mobile devices */
+@media (max-height: 600px) and (orientation: landscape) {
+  .container {
+    flex-direction: row;
+  }
+
+  .left-side {
+    flex: 0.6;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  .character {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 0.5rem;
+  }
+
+  .welcome-message h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .welcome-message p {
+    font-size: 0.85rem;
+  }
+
+  .right-side {
+    flex: 1;
+    padding: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+}
+
+/* High DPI display support */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .character {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .character:hover {
+    transform: none;
+  }
+
+  .submit-btn:hover {
+    transform: none;
+  }
+
+  .modal-btn:hover {
+    transform: none;
+  }
+}

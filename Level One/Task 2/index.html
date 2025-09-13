@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Side - Character Animation -->
+        <div class="left-side">
+            <div class="character-container">
+                <!-- Created a more modern, bigger character with better appearance -->
+                <svg class="character" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Character Shadow -->
+                    <ellipse cx="150" cy="280" rx="60" ry="15" fill="#8B4513" opacity="0.2"/>
+                    
+                    <!-- Body -->
+                    <ellipse cx="150" cy="200" rx="45" ry="60" fill="#8B4513" opacity="0.1"/>
+                    <ellipse cx="150" cy="200" rx="40" ry="55" fill="#D2B48C"/>
+                    
+                    <!-- Arms -->
+                    <ellipse cx="110" cy="180" rx="15" ry="35" fill="#D2B48C" transform="rotate(-20 110 180)"/>
+                    <ellipse cx="190" cy="180" rx="15" ry="35" fill="#D2B48C" transform="rotate(20 190 180)"/>
+                    
+                    <!-- Head -->
+                    <circle cx="150" cy="120" r="55" fill="#8B4513" opacity="0.1"/>
+                    <circle cx="150" cy="120" r="50" fill="#D2B48C"/>
+                    
+                    <!-- Hair -->
+                    <path d="M100 120 Q150 70 200 120 Q180 90 150 85 Q120 90 100 120" fill="#8B4513"/>
+                    
+                    <!-- Eyes -->
+                    <g class="eyes">
+                        <ellipse cx="130" cy="110" rx="8" ry="12" fill="white"/>
+                        <ellipse cx="170" cy="110" rx="8" ry="12" fill="white"/>
+                        <ellipse cx="130" cy="110" rx="5" ry="8" fill="#333" class="eye-left"/>
+                        <ellipse cx="170" cy="110" rx="5" ry="8" fill="#333" class="eye-right"/>
+                        <!-- Eye shine -->
+                        <ellipse cx="132" cy="107" rx="2" ry="3" fill="white"/>
+                        <ellipse cx="172" cy="107" rx="2" ry="3" fill="white"/>
+                    </g>
+                    
+                    <!-- Closed eyes (hidden by default) -->
+                    <g class="eyes-closed" style="opacity: 0;">
+                        <path d="M122 110 Q130 105 138 110" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M162 110 Q170 105 178 110" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+                    
+                    <!-- Eyebrows -->
+                    <path d="M122 95 Q130 90 138 95" stroke="#8B4513" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M162 95 Q170 90 178 95" stroke="#8B4513" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    
+                    <!-- Nose -->
+                    <ellipse cx="150" cy="125" rx="3" ry="5" fill="#CD853F"/>
+                    
+                    <!-- Mouth -->
+                    <path d="M135 140 Q150 150 165 140" stroke="#8B4513" stroke-width="3" fill="none" stroke-linecap="round" class="mouth"/>
+                    
+                    <!-- Cheeks -->
+                    <ellipse cx="115" cy="130" rx="8" ry="6" fill="#F4A460" opacity="0.6"/>
+                    <ellipse cx="185" cy="130" rx="8" ry="6" fill="#F4A460" opacity="0.6"/>
+                </svg>
+                
+                <!-- Replaced small descriptive text with big welcome message -->
+                <div class="welcome-message">
+                    <h1 id="welcomeText">Welcome!</h1>
+                    <p id="subText">Let's create your account</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="right-side">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Create Account</h1>
+                    <p>Join us and get started today</p>
+                </div>
+
+                <form id="registrationForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <!-- Removed phone number field as requested -->
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Create a strong password" required>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Password strength</div>
+                        </div>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span id="btnText">Create Account</span>
+                        <div class="loading" id="loading"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-content">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#8B4513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>Account Created Successfully!</h2>
+                <p>Welcome aboard! Your account has been created and you're ready to get started.</p>
+                <button class="modal-btn" id="modalBtn">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
