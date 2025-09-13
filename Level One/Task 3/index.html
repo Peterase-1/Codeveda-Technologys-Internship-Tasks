@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="counter-container">
+        <div class="header">
+            <h1>Counter</h1>
+        </div>
+
+        <div class="counter-display">
+            <div id="count-display">0</div>
+        </div>
+
+        <!-- Made step input more stylish and minimalistic -->
+        <div class="step-controls">
+            <div class="step-input-wrapper">
+                <input type="number" id="step-input" value="1" min="1" max="100" placeholder="Step">
+                <span class="step-label">Step</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="button-row">
+                <button id="decrement-btn" class="btn btn-secondary">−</button>
+                <button id="increment-btn" class="btn btn-primary">+</button>
+            </div>
+            <div class="button-row">
+                <button id="reset-btn" class="btn btn-accent">Reset</button>
+                <button id="save-btn" class="btn btn-save">Save</button>
+            </div>
+        </div>
+
+        <div class="saved-values" id="saved-values">
+            <!-- Added clear button for saved values -->
+            <div class="saved-header">
+                <button id="clear-saved-btn" class="btn-clear">Clear All</button>
+            </div>
+            <div id="saved-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
