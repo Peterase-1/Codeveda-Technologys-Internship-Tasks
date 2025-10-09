@@ -1,0 +1,18 @@
+# Core Django
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+django-environ==0.11.2
+
+# Authentication
+django-allauth==0.57.0
+django-oauth-toolkit==1.7.1
+django-ratelimit==4.1.0
+cryptography==41.0.7
+
+# Basic AI
+openai==1.3.0
+
+# Development
+django-debug-toolbar==4.2.0
+django-extensions==3.2.3

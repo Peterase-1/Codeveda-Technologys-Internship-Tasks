@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart LMS - Component Library Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+
+    .ai-glow {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .learning-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      transition: all 0.3s ease;
+    }
+
+    .button-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      transform: translateY(-1px);
+    }
+
+    .accessibility-demo {
+      border: 2px dashed #3b82f6;
+      background: rgba(59, 130, 246, 0.05);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50">
+  <!-- Header -->
+  <header class="gradient-bg text-white py-8">
+    <div class="container mx-auto px-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold">Smart LMS</h1>
+          <p class="text-blue-100 mt-2">AI-Powered Learning Management System</p>
+        </div>
+        <div class="flex space-x-4">
+          <button class="bg-white bg-opacity-20 px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all">
+            <i data-lucide="user" class="w-4 h-4 inline mr-2"></i>
+            Login
+          </button>
+          <button class="bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700 transition-all">
+            <i data-lucide="play" class="w-4 h-4 inline mr-2"></i>
+            Get Started
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4">
+        Revolutionary Learning Experience
+      </h2>
+      <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+        Beyond basic blog, task manager, or e-commerce examples - this is a complete
+        AI-powered learning ecosystem with advanced accessibility and collaboration features.
+      </p>
+
+      <!-- Feature Cards -->
+      <div class="grid md:grid-cols-3 gap-8 mt-12">
+        <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+            <i data-lucide="brain" class="w-6 h-6 text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">AI-Powered Learning</h3>
+          <p class="text-gray-600">Personalized learning paths with machine learning algorithms</p>
+        </div>
+
+        <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+            <i data-lucide="users" class="w-6 h-6 text-green-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Real-time Collaboration</h3>
+          <p class="text-gray-600">Live coding sessions and virtual study rooms</p>
+        </div>
+
+        <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
+          <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+            <i data-lucide="award" class="w-6 h-6 text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Gamification</h3>
+          <p class="text-gray-600">Points, badges, leaderboards, and achievement system</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Component Library Demo -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Component Library Demo</h2>
+
+      <!-- Learning Cards -->
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold mb-6">Learning Cards</h3>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="learning-card card-hover rounded-xl p-6 border border-gray-200">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                  <i data-lucide="book" class="w-4 h-4 text-blue-600"></i>
+                </div>
+                <span class="text-sm font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">
+                  In Progress
+                </span>
+              </div>
+              <div class="flex items-center">
+                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                <span class="text-sm font-medium text-gray-700 ml-1">4.8</span>
+              </div>
+            </div>
+
+            <h4 class="text-lg font-semibold mb-2">Advanced React Patterns</h4>
+            <p class="text-gray-600 text-sm mb-4">Master advanced React concepts including hooks, context, and
+              performance optimization.</p>
+
+            <div class="mb-4">
+              <div class="flex items-center justify-between text-sm text-gray-600 mb-1">
+                <span>Progress</span>
+                <span>65%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="progress-bar h-2 rounded-full" style="width: 65%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center text-sm text-gray-500">
+                <i data-lucide="clock" class="w-4 h-4 mr-1"></i>
+                <span>4h 30m</span>
+              </div>
+              <button class="button-primary text-white px-4 py-2 rounded-lg text-sm">
+                Continue
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="learning-card card-hover rounded-xl p-6 border border-gray-200">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-600"></i>
+                </div>
+                <span class="text-sm font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">
+                  Completed
+                </span>
+              </div>
+              <div class="flex items-center">
+                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                <span class="text-sm font-medium text-gray-700 ml-1">4.9</span>
+              </div>
+            </div>
+
+            <h4 class="text-lg font-semibold mb-2">TypeScript Fundamentals</h4>
+            <p class="text-gray-600 text-sm mb-4">Learn TypeScript from basics to advanced type manipulation and
+              generics.</p>
+
+            <div class="mb-4">
+              <div class="flex items-center justify-between text-sm text-gray-600 mb-1">
+                <span>Progress</span>
+                <span>100%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="progress-bar h-2 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center text-sm text-gray-500">
+                <i data-lucide="clock" class="w-4 h-4 mr-1"></i>
+                <span>6h 15m</span>
+              </div>
+              <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm">
+                Certificate
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="learning-card card-hover rounded-xl p-6 border border-gray-200 opacity-60">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                  <i data-lucide="lock" class="w-4 h-4 text-gray-400"></i>
+                </div>
+                <span class="text-sm font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                  Locked
+                </span>
+              </div>
+              <div class="flex items-center">
+                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                <span class="text-sm font-medium text-gray-700 ml-1">4.7</span>
+              </div>
+            </div>
+
+            <h4 class="text-lg font-semibold mb-2">Machine Learning with Python</h4>
+            <p class="text-gray-600 text-sm mb-4">Advanced machine learning concepts and practical implementations.</p>
+
+            <div class="mb-4">
+              <div class="flex items-center justify-between text-sm text-gray-600 mb-1">
+                <span>Progress</span>
+                <span>0%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-gray-300 h-2 rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center text-sm text-gray-500">
+                <i data-lucide="clock" class="w-4 h-4 mr-1"></i>
+                <span>8h 30m</span>
+              </div>
+              <button class="bg-gray-300 text-gray-500 px-4 py-2 rounded-lg text-sm cursor-not-allowed">
+                Locked
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Assistant Demo -->
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold mb-6">AI Learning Assistant</h3>
+        <div class="ai-glow bg-white rounded-xl p-6 border border-blue-200 max-w-2xl mx-auto">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+              <i data-lucide="bot" class="w-5 h-5 text-blue-600"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold">AI Learning Assistant</h4>
+              <p class="text-sm text-gray-600">Your personalized learning companion</p>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-4 mb-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                <i data-lucide="user" class="w-4 h-4 text-white"></i>
+              </div>
+              <div class="bg-blue-600 text-white px-4 py-2 rounded-2xl max-w-xs">
+                <p class="text-sm">I'm struggling with React hooks. Can you help me understand useEffect?</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-4 mb-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                <i data-lucide="bot" class="w-4 h-4 text-blue-600"></i>
+              </div>
+              <div class="bg-white px-4 py-2 rounded-2xl max-w-xs">
+                <p class="text-sm">I'd be happy to help! useEffect is a React hook that lets you perform side effects in
+                  functional components. It's like componentDidMount, componentDidUpdate, and componentWillUnmount
+                  combined...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button
+              class="flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-200 transition-colors">
+              <i data-lucide="mic" class="w-4 h-4 inline mr-2"></i>
+              Voice Input
+            </button>
+            <button
+              class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors">
+              <i data-lucide="send" class="w-4 h-4 inline mr-2"></i>
+              Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accessibility Demo -->
+      <div class="accessibility-demo rounded-xl p-6">
+        <h3 class="text-2xl font-semibold mb-4">♿ Accessibility Features</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-semibold mb-2">Screen Reader Support</h4>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>• ARIA labels and descriptions</li>
+              <li>• Semantic HTML structure</li>
+              <li>• Live regions for dynamic content</li>
+              <li>• Focus management</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-2">Keyboard Navigation</h4>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>• Tab navigation support</li>
+              <li>• Enter/Space activation</li>
+              <li>• Arrow key navigation</li>
+              <li>• Escape key handling</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-8">
+    <div class="container mx-auto px-6 text-center">
+      <h3 class="text-2xl font-bold mb-4">Smart LMS</h3>
+      <p class="text-gray-400 mb-4">Revolutionizing Education with AI-Powered Learning</p>
+      <div class="flex justify-center space-x-6 text-sm text-gray-400">
+        <span>Django Backend</span>
+        <span>•</span>
+        <span>React Components</span>
+        <span>•</span>
+        <span>AI Integration</span>
+        <span>•</span>
+        <span>Accessibility First</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Add some interactivity
+    document.addEventListener('DOMContentLoaded', function () {
+      // Animate progress bars
+      const progressBars = document.querySelectorAll('.progress-bar');
+      progressBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 500);
+      });
+
+      // Add hover effects to cards
+      const cards = document.querySelectorAll('.card-hover');
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', function () {
+          this.style.transform = 'translateY(-4px)';
+        });
+        card.addEventListener('mouseleave', function () {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
