@@ -9,6 +9,8 @@ from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
 import apps.collaboration.routing
 
+import utils.transport
+import utils.session
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'lms.settings')
 
 application = ProtocolTypeRouter({
